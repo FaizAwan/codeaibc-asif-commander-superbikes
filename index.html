@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="COMMANDER SUPERBIKES — premium superbike showroom and demo test rides in Commander City.">
+<link rel="icon" href="data:,">
+<title>COMMANDER SUPERBIKES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060607; --panel:#0e0e10; --panel2:#141416; --line:#26262a;
+  --ink:#f5f2ee; --mut:#a7a29b; --red:#e10600; --red2:#ff2a1f;
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,-apple-system,sans-serif;overflow-x:hidden;
+  padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.display{font-family:Anton,Archivo,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.demo-tag{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-size:11px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.demo-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+
+/* ---------- pinned scroll hero ---------- */
+.hero-scroll{height:240svh;position:relative}
+.hero-stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;
+  background:radial-gradient(90% 60% at 50% 78%,rgba(225,6,0,.22),transparent 60%),radial-gradient(70% 50% at 80% 0%,#1a1a1e,transparent 70%),#050506}
+.hero-grain{position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.012) 3px 4px)}
+.hero-top{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 20px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.hero-top .city{color:var(--mut)}
+.hero-top .city b{color:var(--ink)}
+.hero-word{position:absolute;left:50%;top:16%;transform:translateX(-50%);z-index:1;white-space:nowrap;
+  font-size:clamp(64px,17.5vw,250px);line-height:.92;color:transparent;
+  -webkit-text-stroke:1.5px rgba(245,242,238,.34);text-align:center;will-change:transform,opacity}
+.hero-word .fill{color:var(--ink);-webkit-text-stroke:0}
+.hero-word .fill em{font-style:normal;color:var(--red)}
+.hero-bike{position:absolute;left:50%;top:52%;z-index:3;width:min(1060px,138vw);mix-blend-mode:screen;
+  transform:translate(-50%,-50%);will-change:transform;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hero-bike:active{cursor:grabbing}
+.hero-bike img{width:100%;pointer-events:none}
+.hero-shadow{position:absolute;left:50%;top:79%;width:min(760px,92vw);height:44px;z-index:2;
+  transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(225,6,0,.5),transparent 70%);filter:blur(14px)}
+.hero-copy{position:absolute;left:20px;right:20px;bottom:104px;z-index:5;text-align:center;pointer-events:none}
+.hero-phase{font-size:clamp(24px,6vw,44px);line-height:1.02}
+.hero-phase em{font-style:normal;color:var(--red2)}
+.hero-sub{margin-top:10px;color:var(--mut);font-size:15px;font-weight:500}
+.hero-stats{position:absolute;left:50%;bottom:104px;transform:translateX(-50%) translateY(16px);z-index:5;
+  display:flex;gap:10px;opacity:0;pointer-events:none;width:min(680px,calc(100% - 40px))}
+.hero-stats .stat{flex:1;background:rgba(14,14,16,.72);border:1px solid var(--line);border-radius:16px;
+  padding:14px 8px;text-align:center;backdrop-filter:blur(8px)}
+.hero-stats .num{font-family:Anton,sans-serif;font-size:clamp(22px,6vw,36px);color:#fff}
+.hero-stats .num span{color:var(--red2)}
+.hero-stats .lbl{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:2px}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:6;text-align:center;
+  font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+.scroll-cue .bar{width:2px;height:38px;margin:8px auto 0;background:linear-gradient(var(--red),transparent);
+  transform-origin:top;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.drag-hint{position:absolute;right:18px;top:50%;z-index:6;writing-mode:vertical-rl;font-size:10px;font-weight:700;
+  letter-spacing:.3em;text-transform:uppercase;color:rgba(245,242,238,.45)}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:#0a0a0b;overflow:hidden;padding:14px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite}
+.marquee span{font-family:Anton,sans-serif;font-size:20px;text-transform:uppercase;white-space:nowrap;padding-right:14px}
+.marquee span i{font-style:normal;color:var(--red);padding-right:14px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:76px 0 8px}
+.kicker{color:var(--red2);font-size:12px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;margin-bottom:12px}
+h2.title{font-size:clamp(38px,9vw,72px);line-height:.98}
+h2.title em{font-style:normal;color:var(--red)}
+.lede{color:var(--mut);font-size:16px;line-height:1.6;max-width:560px;margin-top:14px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* fleet */
+.fleet{display:grid;gap:16px;margin-top:36px}
+.bike-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  text-align:left;color:inherit;cursor:pointer;padding:0;width:100%;transition:border-color .25s,transform .25s}
+.bike-card:hover{border-color:#3d3d42}
+.bike-card.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 18px 44px -18px rgba(225,6,0,.45)}
+.bike-card .ph{aspect-ratio:16/10;overflow:hidden;background:#000;position:relative}
+.bike-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.bike-card:hover .ph img,.bike-card.active .ph img{transform:scale(1.07)}
+.bike-card .ph .demo-tag{position:absolute;top:12px;left:12px}
+.bike-card .body{padding:18px}
+.bike-card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bike-card .bname{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;line-height:1.1}
+.bike-card .cls{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-top:3px}
+.bike-card .price{font-weight:800;font-size:17px;white-space:nowrap}
+.bike-card .price small{display:block;color:var(--mut);font-weight:600;font-size:11px;text-align:right}
+.bike-card .specs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:#d8d3cc}
+.chip b{color:var(--red2)}
+.bike-card .pick{margin-top:16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.bike-card .pick .dot{width:18px;height:18px;border-radius:50%;border:2px solid #44444a;position:relative;flex:none}
+.bike-card.active .pick{color:#fff}
+.bike-card.active .pick .dot{border-color:var(--red)}
+.bike-card.active .pick .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--red)}
+
+/* detail strip */
+.detail{margin-top:18px;background:linear-gradient(120deg,#160607,#0e0e10 55%);border:1px solid #3a1214;
+  border-radius:var(--radius);padding:24px;display:grid;gap:18px}
+.detail h3{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(28px,7vw,42px);text-transform:uppercase}
+.detail h3 em{font-style:normal;color:var(--red2)}
+.detail p{color:var(--mut);line-height:1.65;font-size:15px}
+.detail .bars{display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:86px 1fr 52px;align-items:center;gap:12px;font-size:12px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase}
+.bar-row .track{height:6px;border-radius:99px;background:#26262a;overflow:hidden}
+.bar-row .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7a0300,var(--red2));
+  width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bar-row .val{text-align:right;color:#fff}
+
+/* experience */
+.exp{margin-top:36px;border-radius:26px;overflow:hidden;position:relative;min-height:520px;display:flex;align-items:flex-end}
+.exp img.bg{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;object-position:72% 50%;will-change:transform}
+.exp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.88) 82%)}
+.exp .inner{position:relative;z-index:2;padding:28px;width:100%}
+.exp h3{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(32px,8vw,56px);line-height:1;text-transform:uppercase}
+.exp h3 em{font-style:normal;color:var(--red2)}
+.gear{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.gear .chip{background:rgba(10,10,11,.66);backdrop-filter:blur(6px)}
+
+/* steps */
+.steps{display:grid;gap:14px;margin-top:36px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;gap:18px}
+.step .n{font-family:Anton,sans-serif;font-size:40px;color:transparent;-webkit-text-stroke:1.5px var(--red);line-height:1;flex:none}
+.step h3{font-size:17px;font-weight:800}
+.step p{color:var(--mut);font-size:14px;line-height:1.6;margin-top:5px}
+
+/* booking */
+.book{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.book-head{padding:26px 24px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.book-head h3{font-family:Anton,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase}
+form{padding:22px 24px 26px;display:grid;gap:16px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.field input,.field select{width:100%;min-height:52px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:14px;color:var(--ink);padding:0 16px;font-size:16px;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23ff2a1f' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center}
+.field input[type="date"]{color-scheme:dark}
+.slots{display:flex;flex-wrap:wrap;gap:9px}
+.slot{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);
+  color:var(--ink);font-weight:700;cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.seg button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);
+  font-weight:700;font-size:14px;cursor:pointer;padding:6px}
+.seg button[aria-pressed="true"]{background:#fff;color:#0a0a0b;border-color:#fff}
+.err{display:none;background:rgba(225,6,0,.12);border:1px solid rgba(225,6,0,.5);color:#ffb3ad;
+  border-radius:14px;padding:13px 16px;font-size:14px;font-weight:600}
+.err.show{display:block}
+.cta{min-height:58px;border:0;border-radius:16px;background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;
+  font-family:Anton,sans-serif;font-size:19px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  box-shadow:0 16px 34px -12px rgba(225,6,0,.65);transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.fine{color:var(--mut);font-size:13px;line-height:1.55;text-align:center}
+.confirm{display:none;padding:26px 24px 30px;text-align:center}
+.confirm.show{display:block}
+.confirm .ring{width:74px;height:74px;margin:0 auto 16px;border-radius:50%;border:2px solid var(--red);
+  display:grid;place-items:center;font-size:32px;color:var(--red2)}
+.confirm h3{font-family:Anton,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase}
+.confirm .code{font-family:Anton,sans-serif;font-size:24px;letter-spacing:.14em;color:var(--red2);margin:10px 0}
+.confirm .sum{color:var(--mut);line-height:1.7;font-size:15px}
+.confirm .sum b{color:var(--ink)}
+.confirm .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.ghost{min-height:50px;padding:0 22px;border-radius:14px;border:1px solid var(--line);background:transparent;
+  color:var(--ink);font-weight:700;cursor:pointer}
+
+/* faq + footer */
+.faq{margin-top:32px;display:grid;gap:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px 20px}
+summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Anton,sans-serif;font-size:22px;color:var(--red2)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);font-size:14px;line-height:1.65;padding-bottom:18px}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 30px;text-align:center}
+footer .big{font-size:clamp(30px,8vw,58px);line-height:1}
+footer .big em{font-style:normal;color:var(--red)}
+footer p{color:var(--mut);font-size:13px;line-height:1.7;margin-top:14px}
+
+/* bottom bar */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(8,8,9,.86);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  display:flex;gap:10px;align-items:center}
+.bottombar .lbl{flex:1;min-width:0}
+.bottombar .lbl b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:16px;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottombar .lbl span{color:var(--mut);font-size:12px;font-weight:600}
+.bottombar a{min-height:50px;display:inline-flex;align-items:center;padding:0 22px;border-radius:14px;
+  background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap}
+
+@media(min-width:760px){
+  .fleet{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{flex-direction:column}
+  .detail{grid-template-columns:1.1fr 1fr;align-items:center;padding:32px}
+  form{grid-template-columns:1fr 1fr}
+  .field.full,.err,.cta,.fine{grid-column:1/-1}
+  .hero-copy{bottom:120px}
+  .hero-stats{bottom:118px}
+  section{padding-top:100px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee-track,.scroll-cue .bar{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .bike-card .ph img{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== pinned scroll hero ===== -->
+<div class="hero-scroll" id="heroScroll">
+  <div class="hero-stage">
+    <div class="hero-grain"></div>
+    <div class="hero-top">
+      <span>Commander<br>Superbikes</span>
+      <span class="city"><b>Commander City</b><br>Showroom &amp; Test Rides</span>
+    </div>
+    <div class="hero-word display" id="heroWord">Super<br><span class="fill">Bikes<em>.</em></span></div>
+    <div class="hero-shadow" id="heroShadow"></div>
+    <div class="hero-bike" id="heroBike" role="img" aria-label="Black and red superbike in a dark studio. Drag sideways to tilt it.">
+      <img src="__IMG0__" alt="" fetchpriority="high">
+    </div>
+    <div class="drag-hint">Drag the bike</div>
+    <div class="hero-copy" id="heroCopy">
+      <p class="hero-phase display" id="heroPhase">Feel the <em>throttle</em></p>
+      <p class="hero-sub">Premium superbikes in Commander City — scroll in, pick your machine, book a demo test ride.</p>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat"><div class="num"><span data-count="214">0</span></div><div class="lbl">Horsepower</div></div>
+      <div class="stat"><div class="num"><span data-count="299">0</span></div><div class="lbl">km/h top</div></div>
+      <div class="stat"><div class="num">2.9<span>s</span></div><div class="lbl">0–100 demo</div></div>
+    </div>
+    <div class="scroll-cue" id="scrollCue">Scroll<div class="bar"></div></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- ===== fleet ===== -->
+<section id="bikes">
+  <div class="wrap">
+    <p class="kicker reveal">The fleet · Demo showroom</p>
+    <h2 class="title display reveal">Pick your<br><em>machine</em></h2>
+    <p class="lede reveal">Three demo superbikes, one red line. Tap a bike to see its character — your pick carries straight into the test-ride booking below. All prices and specs are demo figures.</p>
+
+    <div class="fleet" id="fleet"></div>
+
+    <div class="detail reveal" aria-live="polite">
+      <div>
+        <h3 id="dName">Veloce <em>Apex</em></h3>
+        <p id="dDesc"></p>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span>Power</span><div class="track"><div class="fill" id="barPower"></div></div><span class="val" id="valPower"></span></div>
+        <div class="bar-row"><span>Agility</span><div class="track"><div class="fill" id="barAgility"></div></div><span class="val" id="valAgility"></span></div>
+        <div class="bar-row"><span>Comfort</span><div class="track"><div class="fill" id="barComfort"></div></div><span class="val" id="valComfort"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== experience ===== -->
+<section id="experience">
+  <div class="wrap">
+    <p class="kicker reveal">The experience</p>
+    <h2 class="title display reveal">Gear up.<br><em>Roll out.</em></h2>
+    <div class="exp reveal">
+      <img class="bg" id="expImg" src="__IMG1__" alt="Rider in a glossy black helmet with red rim light against a black background" loading="lazy">
+      <div class="inner">
+        <h3>Every ride,<br>fully <em>kitted</em></h3>
+        <div class="gear">
+          <span class="chip">Full-face helmet</span>
+          <span class="chip">Riding jacket</span>
+          <span class="chip">Gloves</span>
+          <span class="chip">Route briefing</span>
+          <span class="chip">Lead rider</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><div><h3>Book your slot</h3><p>Choose a bike, a day and a time below. It takes under a minute — this demo confirms instantly on screen.</p></div></div>
+      <div class="step reveal"><div class="n">02</div><div><h3>Gear &amp; briefing</h3><p>Arrive 15 minutes early. We fit your helmet and jacket, walk the controls, and brief the Commander City loop.</p></div></div>
+      <div class="step reveal"><div class="n">03</div><div><h3>Ride the loop</h3><p>Thirty minutes behind a lead rider — city straights, open bends, and a photo stop before you roll back in.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== booking ===== -->
+<section id="book">
+  <div class="wrap">
+    <p class="kicker reveal">Test ride</p>
+    <h2 class="title display reveal">Book the<br><em>ride</em></h2>
+
+    <div class="book reveal">
+      <div class="book-head">
+        <h3>Demo booking</h3>
+        <span class="demo-tag">Demo — not a real reservation</span>
+      </div>
+
+      <form id="bookForm" novalidate>
+        <div class="field">
+          <label for="fName">Your name</label>
+          <input id="fName" type="text" autocomplete="name" placeholder="e.g. Ali Raza">
+        </div>
+        <div class="field">
+          <label for="fPhone">Mobile number</label>
+          <input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="03xx xxxxxxx">
+        </div>
+        <div class="field">
+          <label for="fBike">Bike</label>
+          <select id="fBike"></select>
+        </div>
+        <div class="field">
+          <label for="fDate">Day</label>
+          <input id="fDate" type="date">
+        </div>
+        <div class="field full">
+          <label>Time slot</label>
+          <div class="slots" id="slots"></div>
+        </div>
+        <div class="field full">
+          <label>Your riding experience</label>
+          <div class="seg" id="expSeg">
+            <button type="button" data-exp="New rider" aria-pressed="false">New rider</button>
+            <button type="button" data-exp="1–3 years" aria-pressed="true">1–3 years</button>
+            <button type="button" data-exp="3+ years" aria-pressed="false">3+ years</button>
+          </div>
+        </div>
+        <div class="err" id="formErr" role="alert"></div>
+        <button class="cta" type="submit">Confirm demo ride</button>
+        <p class="fine">Demo only — nothing is sent or saved. A valid motorcycle licence and closed shoes are required for a real test ride.</p>
+      </form>
+
+      <div class="confirm" id="confirm">
+        <div class="ring" aria-hidden="true">✓</div>
+        <h3>You're on the grid</h3>
+        <div class="code" id="cCode">CS-0000</div>
+        <p class="sum" id="cSum"></p>
+        <div class="actions">
+          <button class="ghost" type="button" id="copyBtn">Copy booking summary</button>
+          <button class="ghost" type="button" id="againBtn">Book another</button>
+        </div>
+        <p class="fine" style="margin-top:16px">Demo confirmation — show this screen at the showroom desk in a live version.</p>
+      </div>
+    </div>
+
+    <div class="faq">
+      <details class="reveal"><summary>Is this a real booking?</summary><p>No — this is a demo showroom page. The form confirms on screen only; nothing is sent, saved, or reserved. Prices, specs and slots are sample figures.</p></details>
+      <details class="reveal"><summary>What do I need for a test ride?</summary><p>A valid motorcycle licence, closed shoes, and to arrive 15 minutes before your slot for gear fitting and the route briefing. Helmet, jacket and gloves are provided.</p></details>
+      <details class="reveal"><summary>Can a new rider book?</summary><p>Yes — pick “New rider” in the form and the lead rider keeps the loop gentle, with a controls walk-through before you roll out.</p></details>
+      <details class="reveal"><summary>Where is the showroom?</summary><p>Commander City — the demo page doesn't carry a real address or phone number yet. Add yours here when the showroom goes live.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="big display">Commander <em>Superbikes</em></p>
+    <p>Premium superbike showroom &amp; demo test rides · Commander City<br>
+    Demo website — model names, prices and specs are illustrative. Ride safe, wear a helmet.</p>
+  </div>
+</footer>
+
+<div class="bottombar">
+  <div class="lbl"><b id="barBike">Veloce Apex</b><span id="barPrice">Demo price on request</span></div>
+  <a href="#book">Book test ride</a>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- data ---------- */
+var BIKES = [
+  {id:"veloce", name:"Veloce Apex", cls:"Flagship superbike", img:"__IMG0__",
+   alt:"Black and red flagship superbike in profile in a dark studio",
+   price:"Rs 1.85 crore", cc:"998 cc", hp:"214 hp", zero:"2.9 s",
+   desc:"The flagship. A razor-edged litre-class machine with launch control, cornering ABS and a quickshifter that snaps through gears like a camera shutter. Built for riders who count tenths.",
+   power:98, agility:92, comfort:64},
+  {id:"nocturne", name:"Nocturne X", cls:"Carbon night edition", img:"__IMG2__",
+   alt:"Black carbon superbike with headlights on, parked outside a glass building at night",
+   price:"Rs 1.42 crore", cc:"890 cc", hp:"178 hp", zero:"3.2 s",
+   desc:"Carbon bodywork, blacked-out everything, and a headlight signature you can spot a street away. The Nocturne X is the city-night special — lighter, sharper, and happiest after dark.",
+   power:86, agility:95, comfort:72},
+  {id:"rosso", name:"Rosso GT", cls:"Sport tourer", img:"__IMG3__",
+   alt:"Gloss red sport-touring motorcycle from the rear three-quarter, twin exhausts and wide rear tyre",
+   price:"Rs 96 lakh", cc:"937 cc", hp:"150 hp", zero:"3.6 s",
+   desc:"Superbike heart, grand-tourer manners. Upright bars, a deep seat and twin exhausts with a proper bark — the Rosso GT eats the Karachi–Hyderabad run and asks for more.",
+   power:76, agility:80, comfort:90}
+];
+var selected = BIKES[0];
+
+/* ---------- marquee ---------- */
+var words = ["Commander City","Test rides","214 hp","Gear included","Black & red","Demo showroom"];
+var half = words.map(function(w){return "<span>"+w+"<i>◆</i></span>";}).join("");
+document.getElementById("marquee").innerHTML = half + half;
+
+/* ---------- fleet ---------- */
+var fleet = document.getElementById("fleet");
+var fBike = document.getElementById("fBike");
+BIKES.forEach(function(b){
+  var card = document.createElement("button");
+  card.type = "button";
+  card.className = "bike-card" + (b === selected ? " active" : "");
+  card.setAttribute("aria-pressed", b === selected ? "true" : "false");
+  card.innerHTML =
+    '<span class="ph"><img src="'+b.img+'" alt="'+b.alt+'" loading="lazy"><span class="demo-tag">Demo</span></span>'+
+    '<span class="body" style="display:block">'+
+      '<span class="row" style="display:flex"><span><span class="bname">'+b.name+'</span><span class="cls" style="display:block">'+b.cls+'</span></span>'+
+      '<span class="price">'+b.price+'<small>demo price</small></span></span>'+
+      '<span class="specs" style="display:flex"><span class="chip"><b>'+b.hp+'</b></span><span class="chip">'+b.cc+'</span><span class="chip">0–100 · '+b.zero+'</span></span>'+
+      '<span class="pick" style="display:flex"><span class="dot"></span><span class="pick-lbl">'+(b===selected?"Selected for test ride":"Select this bike")+'</span></span>'+
+    '</span>';
+  card.addEventListener("click", function(){ selectBike(b); });
+  b._card = card;
+  fleet.appendChild(card);
+
+  var opt = document.createElement("option");
+  opt.value = b.id; opt.textContent = b.name + " — " + b.cls;
+  fBike.appendChild(opt);
+});
+
+function selectBike(b){
+  selected = b;
+  BIKES.forEach(function(x){
+    var on = x === b;
+    x._card.classList.toggle("active", on);
+    x._card.setAttribute("aria-pressed", on ? "true" : "false");
+    x._card.querySelector(".pick-lbl").textContent = on ? "Selected for test ride" : "Select this bike";
+  });
+  fBike.value = b.id;
+  var parts = b.name.split(" ");
+  document.getElementById("dName").innerHTML = parts[0] + " <em>" + parts.slice(1).join(" ") + "</em>";
+  document.getElementById("dDesc").textContent = b.desc;
+  setBar("Power", b.power); setBar("Agility", b.agility); setBar("Comfort", b.comfort);
+  document.getElementById("barBike").textContent = b.name;
+  document.getElementById("barPrice").textContent = b.price + " · demo price";
+}
+function setBar(key, v){
+  document.getElementById("bar"+key).style.width = v + "%";
+  document.getElementById("val"+key).textContent = v + "/100";
+}
+fBike.addEventListener("change", function(){
+  var b = BIKES.filter(function(x){ return x.id === fBike.value; })[0];
+  if (b) selectBike(b);
+});
+selectBike(selected);
+
+/* ---------- slots & experience ---------- */
+var slot = "";
+var slotsEl = document.getElementById("slots");
+["10:00 AM","12:00 PM","3:00 PM","5:00 PM","7:00 PM"].forEach(function(t){
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "slot"; btn.textContent = t;
+  btn.setAttribute("aria-pressed","false");
+  btn.addEventListener("click", function(){
+    slot = t;
+    slotsEl.querySelectorAll(".slot").forEach(function(s){ s.setAttribute("aria-pressed", s===btn ? "true":"false"); });
+  });
+  slotsEl.appendChild(btn);
+});
+var experience = "1–3 years";
+document.getElementById("expSeg").addEventListener("click", function(e){
+  var btn = e.target.closest("button"); if (!btn) return;
+  experience = btn.getAttribute("data-exp");
+  this.querySelectorAll("button").forEach(function(s){ s.setAttribute("aria-pressed", s===btn ? "true":"false"); });
+});
+
+/* date: today .. +30 days */
+var fDate = document.getElementById("fDate");
+function iso(d){ return d.toISOString().slice(0,10); }
+var now = new Date();
+fDate.min = iso(now);
+fDate.max = iso(new Date(now.getTime() + 30*864e5));
+fDate.value = iso(new Date(now.getTime() + 864e5));
+
+/* ---------- booking ---------- */
+var form = document.getElementById("bookForm");
+var err = document.getElementById("formErr");
+var confirmBox = document.getElementById("confirm");
+var lastSummary = "";
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("fName").value.trim();
+  var phone = document.getElementById("fPhone").value.replace(/[\s-]/g,"");
+  var problems = [];
+  if (name.length < 2) problems.push("your name");
+  if (!/^(\+92|0)?3\d{9}$/.test(phone)) problems.push("a valid mobile number (03xx xxxxxxx)");
+  if (!fDate.value) problems.push("a day");
+  if (!slot) problems.push("a time slot");
+  if (problems.length){
+    err.textContent = "Almost there — please add " + problems.join(", ") + ".";
+    err.classList.add("show");
+    err.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+    return;
+  }
+  err.classList.remove("show");
+  var code = "CS-" + Math.random().toString(36).slice(2,6).toUpperCase();
+  var day = new Date(fDate.value + "T00:00:00").toLocaleDateString("en-GB",
+    {weekday:"long", day:"numeric", month:"long"});
+  document.getElementById("cCode").textContent = code;
+  document.getElementById("cSum").innerHTML =
+    "<b>"+escapeHtml(name)+"</b> rides the <b>"+selected.name+"</b><br>"+
+    day+" · "+slot+" · "+experience+" experience<br>"+
+    "Arrive 15 minutes early — helmet, jacket and gloves are on us.";
+  lastSummary = "COMMANDER SUPERBIKES — demo test ride\nBooking: "+code+
+    "\nName: "+name+"\nBike: "+selected.name+"\nWhen: "+day+", "+slot+
+    "\nExperience: "+experience+"\n(Demo booking — not a real reservation)";
+  form.style.display = "none";
+  confirmBox.classList.add("show");
+  confirmBox.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+});
+function escapeHtml(s){ return s.replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+document.getElementById("againBtn").addEventListener("click", function(){
+  confirmBox.classList.remove("show");
+  form.style.display = "";
+});
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy booking summary"; }, 2000); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastSummary).then(done, done);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = lastSummary; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); } catch(_){}
+    ta.remove(); done();
+  }
+});
+
+/* ---------- reveal ---------- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+/* ---------- pinned hero scroll scene ---------- */
+var heroScroll = document.getElementById("heroScroll");
+var bike = document.getElementById("heroBike");
+var word = document.getElementById("heroWord");
+var copy = document.getElementById("heroCopy");
+var stats = document.getElementById("heroStats");
+var cue = document.getElementById("scrollCue");
+var shadow = document.getElementById("heroShadow");
+var phase = document.getElementById("heroPhase");
+var counted = false, tilt = 0, tiltTarget = 0, progress = 0;
+
+function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+function ease(v){ return v*v*(3-2*v); }
+
+function render(){
+  var p = progress;
+  var dive = ease(clamp01(p / 0.62));          /* camera pushes in */
+  var settle = ease(clamp01((p - 0.62) / 0.38)); /* then stats land */
+  var scale = 1 + dive * 0.42 - settle * 0.1;
+  var y = -dive * 46 + settle * 10;
+  bike.style.transform = "translate(-50%,-50%) translateY(" + y + "px) scale(" + scale + ")" +
+    " perspective(900px) rotateY(" + tilt + "deg) rotateZ(" + (tilt * -0.12) + "deg)";
+  word.style.transform = "translateX(-50%) translateY(" + (-dive * 90) + "px) scale(" + (1 + dive * 0.55) + ")";
+  word.style.opacity = String(1 - settle * 0.55);
+  shadow.style.opacity = String(0.55 + dive * 0.45);
+  shadow.style.transform = "translateX(-50%) scaleX(" + (1 + dive * 0.25) + ")";
+  copy.style.opacity = String(1 - clamp01(p / 0.3));
+  copy.style.transform = "translateY(" + (-clamp01(p / 0.3) * 26) + "px)";
+  stats.style.opacity = String(settle);
+  stats.style.transform = "translateX(-50%) translateY(" + ((1 - settle) * 18) + "px)";
+  cue.style.opacity = String(1 - clamp01(p / 0.18));
+  phase.innerHTML = p < 0.34 ? 'Feel the <em>throttle</em>' :
+                    p < 0.66 ? 'Own the <em>night</em>' : 'Book the <em>ride</em>';
+  if (settle > 0.4 && !counted){ counted = true; countUp(); }
+}
+function countUp(){
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var target = +el.getAttribute("data-count");
+    if (reduced){ el.textContent = target; return; }
+    var t0 = performance.now();
+    (function tick(t){
+      var k = clamp01((t - t0) / 1100);
+      el.textContent = Math.round(target * ease(k));
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  });
+}
+
+/* drag / cursor tilt */
+var dragging = false, startX = 0;
+bike.addEventListener("pointerdown", function(e){ dragging = true; startX = e.clientX; });
+window.addEventListener("pointermove", function(e){
+  if (dragging){
+    tiltTarget = Math.max(-16, Math.min(16, (e.clientX - startX) / 9));
+  } else if (e.pointerType === "mouse" && window.scrollY < window.innerHeight){
+    tiltTarget = (e.clientX / window.innerWidth - 0.5) * 10;
+  }
+});
+window.addEventListener("pointerup", function(){ dragging = false; tiltTarget = 0; });
+
+var expImg = document.getElementById("expImg");
+var ticking = false;
+function onScroll(){
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(function(){
+    ticking = false;
+    var rect = heroScroll.getBoundingClientRect();
+    var total = heroScroll.offsetHeight - window.innerHeight;
+    progress = total > 0 ? clamp01(-rect.top / total) : 0;
+    if (reduced) progress = 0.85;
+    render();
+    if (!reduced && expImg){
+      var r = expImg.parentElement.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight){
+        var k = (r.top + r.height/2 - window.innerHeight/2) / window.innerHeight;
+        expImg.style.transform = "translateY(" + (k * -34) + "px)";
+      }
+    }
+  });
+}
+window.addEventListener("scroll", onScroll, {passive:true});
+window.addEventListener("resize", onScroll);
+
+/* smooth tilt loop only while hero visible */
+(function loop(){
+  tilt += (tiltTarget - tilt) * 0.08;
+  if (Math.abs(tiltTarget - tilt) > 0.01 || dragging) render();
+  requestAnimationFrame(loop);
+})();
+
+onScroll();
+})();
+</script>
+<script src="imgs0.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>
